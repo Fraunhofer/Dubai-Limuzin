@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai Limuzin Fizibilite Raporu — Markdown Görünüm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,300;1,6..72,400;1,6..72,500;1,6..72,600&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafaf8;
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --ink-soft: #4a4a4a;
+  --ink-mute: #767676;
+  --ink-dim: #a8a8a8;
+  --line: #e5e5e0;
+  --line-strong: #d4d4ce;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --rose: #be185d;
+  --emerald: #047857;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: 'Geist', -apple-system, sans-serif;
+  --mono: 'Geist Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--ink);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.05s linear;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 250, 248, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-dot {
+  width: 6px; height: 6px;
+  background: var(--ink);
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+}
+.brand-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  opacity: 0.3;
+  animation: ping 2s ease-in-out infinite;
+}
+@keyframes ping {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.nav-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+  display: flex;
+  gap: 20px;
+}
+.nav-actions { display: flex; gap: 8px; }
+.btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 9px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* HERO */
+.hero {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--line);
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-tag::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  max-width: 80px;
+}
+
+/* MAIN CONTENT */
+main {
+  padding: 60px 0 100px;
+}
+
+.content {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Typography */
+.content h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+  color: var(--ink);
+  font-variation-settings: "opsz" 60;
+}
+
+.content h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 64px 0 24px;
+  color: var(--ink);
+  font-variation-settings: "opsz" 42;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+
+.content h3 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 48px 0 16px;
+  color: var(--ink);
+  scroll-margin-top: 80px;
+}
+
+.content h4 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 32px 0 12px;
+  color: var(--ink);
+  scroll-margin-top: 80px;
+}
+
+.content p {
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.content strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.content em {
+  font-style: italic;
+}
+
+.content a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-dim);
+  transition: text-decoration-color 0.2s;
+}
+.content a:hover { text-decoration-color: var(--ink); }
+
+.content ul, .content ol {
+  margin: 18px 0 18px 0;
+  padding-left: 0;
+  list-style: none;
+}
+.content ul li, .content ol li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.content ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 12px;
+  height: 1px;
+  background: var(--ink);
+}
+.content ol { counter-reset: list; }
+.content ol li::before {
+  counter-increment: list;
+  content: counter(list, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--ink-mute);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  top: 4px;
+}
+.content ul li strong, .content ol li strong { color: var(--ink); }
+
+/* Blockquote */
+.content blockquote {
+  background: var(--paper);
+  border-left: 3px solid var(--ink);
+  padding: 24px 32px;
+  margin: 28px 0;
+  border-radius: 0 12px 12px 0;
+  position: relative;
+}
+.content blockquote::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 200px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft));
+  opacity: 0.3;
+  pointer-events: none;
+  border-radius: 0 12px 12px 0;
+}
+.content blockquote p {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-style: italic;
+  position: relative;
+  font-variation-settings: "opsz" 24;
+}
+.content blockquote p:last-child { margin-bottom: 0; }
+.content blockquote strong { font-style: normal; font-family: var(--sans); font-weight: 600; }
+
+/* Code */
+.content code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--paper);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.content pre {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+  margin: 24px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.content pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* HR */
+.content hr {
+  border: none;
+  height: 1px;
+  background: var(--line);
+  margin: 64px 0;
+}
+
+/* Table */
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 24px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.content table thead {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.content table tbody {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.content table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg);
+  vertical-align: bottom;
+  white-space: normal;
+}
+.content table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  vertical-align: top;
+  white-space: normal;
+}
+.content table tr:last-child td { border-bottom: none; }
+.content table tr:hover td { background: rgba(37, 99, 235, 0.03); }
+.content table td strong { color: var(--ink); font-weight: 600; }
+
+/* Wider container for tables */
+@media (min-width: 1024px) {
+  .content table {
+    display: table;
+    white-space: normal;
+  }
+  .content table thead, .content table tbody {
+    display: table-row-group;
+  }
+}
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 80px 0 50px;
+  text-align: center;
+}
+footer h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  font-variation-settings: "opsz" 64;
+}
+footer h2 em {
+  font-style: italic;
+  color: var(--ink-dim);
+  font-weight: 300;
+}
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.footer-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  border: 1px solid var(--bg);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.footer-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+.footer-btn.outline {
+  background: transparent;
+  color: var(--bg);
+  border-color: rgba(255,255,255,0.2);
+}
+.footer-btn.outline:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+footer .meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .nav-inner { padding: 0 20px; }
+  .container, .content { padding: 0 20px; }
+  .nav-meta { display: none; }
+}
+
+@media (max-width: 640px) {
+  .footer-btn { padding: 12px 18px; font-size: 11px; }
+  .content blockquote { padding: 18px 22px; }
+  main { padding: 40px 0 80px; }
+}
+
+@media print {
+  nav, .progress, footer .footer-actions { display: none; }
+  body::before { display: none; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><span class="brand-dot"></span>DXB · Limuzin</a>
+    <div class="nav-meta">
+      <span>Mayıs 2026</span>
+      <span>Markdown Görünüm</span>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="btn">← Web Görünüm</a>
+      <button class="btn primary" onclick="window.print()">Yazdır</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">
+      <span>Markdown Görünüm · Mayıs 2026</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="content">
+<h1 id="dubaide-limuzin-sirketi-kurulumu">Dubai'de Limuzin Şirketi Kurulumu</h1>
+<h2 id="kapsaml-fizibilite-raporu-mays-2026">Kapsamlı Fizibilite Raporu — Mayıs 2026</h2>
+<blockquote>
+<p><strong>Hazırlanma tarihi:</strong> Mayıs 2026<br />
+<strong>Hedef profil:</strong> Türk girişimci, UAE Altın Vize sahibi, Mainland LLC, Uber/Bolt/Careem ağırlıklı başlangıç + B2B genişleme</p>
+</blockquote>
+<hr />
+<h2 id="tldr-yonetici-ozeti">TL;DR — Yönetici Özeti</h2>
+<ul>
+<li><strong>Resmi minimum 20 araç (Bylaw 130/2017)</strong> — ancak <strong>2024-2025'te yeni e-hail/standard limuzin başvuruları için RTA Public Transport Agency fiili eşiği 50-100 araç bandına çıkardı</strong>. RTA'nın 2025 verisi: 35 yeni şirket ve ~2,500 yeni araç (şirket başı ~71 araç ortalaması).</li>
+<li><strong>Luxury/Premium kategorisi</strong> (Mercedes E/S-Class, Escalade ağırlıklı) hâlâ 20-30 araç ile başlanabilir; bu segmentte arz açığı var.</li>
+<li><strong>Standard/E-hail (Uber X, Bolt, Careem GO odaklı) için gerçekçi başlangıç sermayesi: AED 12-16 milyon</strong> (yaklaşık 3.3-4.4M USD / 132-176M TRY).</li>
+<li><strong>Lüks-ağırlıklı düşük filolu giriş (25-30 araç) için: AED 6-9 milyon</strong> (1.6-2.5M USD / 66-100M TRY).</li>
+<li><strong>AED 5M sermaye kanıtı + AED 4,320/araç banka teminatı + AED 1,200/araç/ay işletme ücreti</strong> RTA'nın sabit koşullarıdır.</li>
+<li>Önerilen strateji: <strong>Hybrid yapı</strong> — 25-30 araçlık luxury lisans + Takamul Permit ile car rental kanalı; ya da 50+ araçlık tam standard giriş.</li>
+<li>Başabaş 18-24 ay; 3. yıl sonunda EBITDA marjı %19-25 ulaşılabilir.</li>
+</ul>
+<hr />
+<h2 id="1-rta-limuzin-lisans-gereksinimleri-mays-2026">1. RTA Limuzin Lisans Gereksinimleri (Mayıs 2026)</h2>
+<h3 id="lisans-mimarisi">Lisans Mimarisi</h3>
+<p>Dubai'de limuzin operasyonu için iki ayrı izin gerekir:</p>
+<ol>
+<li><strong>DET (Department of Economy and Tourism) Ticari Lisansı</strong> — "Passenger Transport by Luxury Vehicles" aktivite kodu altında ticari lisans.</li>
+<li><strong>RTA Public Transport Agency (PTA) Franchise Permit</strong> — RTA ile imzalanan 3 yıllık franchise (concession) sözleşmesi.</li>
+</ol>
+<p>DET lisansı RTA onayı olmadan tek başına geçerli değildir.</p>
+<h3 id="arac-kategorileri-rta-pta-2025-2026">Araç Kategorileri (RTA PTA, 2025-2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Tanım</th>
+<th>Tipik Modeller</th>
+<th>İşletme Ömrü</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Regular / Standard Limousine</strong></td>
+<td>Ekonomik limuzin (Uber/Bolt/Careem ana segmenti)</td>
+<td>Toyota Camry, Nissan Altima, Hyundai Sonata, Lexus ES (giriş)</td>
+<td>5 yıl</td>
+</tr>
+<tr>
+<td><strong>Luxury Vehicle</strong></td>
+<td>Premium sedan/SUV</td>
+<td>Mercedes E/S-Class, BMW 5/7, Audi A6/A8, Lexus LS</td>
+<td>5 yıl</td>
+</tr>
+<tr>
+<td><strong>VIP / Family (7-Seater)</strong></td>
+<td>Aile/grup taşımacılığı</td>
+<td>Cadillac Escalade, GMC Yukon, Mercedes V-Class</td>
+<td>5 yıl</td>
+</tr>
+<tr>
+<td><strong>Stretch / Long Wheelbase</strong></td>
+<td>Uzatılmış limuzin</td>
+<td>Lincoln Stretch, Hummer Stretch</td>
+<td>10 yıl</td>
+</tr>
+<tr>
+<td><strong>EV/Hibrit</strong></td>
+<td>Tesla, BYD, hibrit modeller</td>
+<td>Tüm kategorilerde geçerli</td>
+<td><strong>7 yıl</strong> (2 yıl bonus)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="minimum-filo-resmi-vs-pratik">Minimum Filo: Resmi vs Pratik</h3>
+<p><strong>Resmi (Bylaw 130/2017, hâlâ yürürlükte):</strong><br />
+- Minimum 20 araç, sözleşmeden sonra 3 ay içinde sahaya çıkarılmalı</p>
+<p><strong>Pratik (2024-2026 yeni başvurular):</strong><br />
+- <strong>Standard / E-hail kategorisi:</strong> Fiili eşik <strong>50-100 araç</strong> (RTA case-by-case)<br />
+- <strong>Luxury / Premium kategorisi:</strong> 20-30 araç hâlâ kabul ediliyor (arz açığı)<br />
+- <strong>VIP / 7-Seater:</strong> 20-25 araç başlangıç mümkün</p>
+<p><strong>Mali Koşullar (sabit):</strong><br />
+- AED 5,000,000 sermaye kanıtı (banka mevduatı)<br />
+- AED 4,320 / araç banka teminatı<br />
+- AED 1,200 / araç / ay RTA işletme ücreti<br />
+- AED 20,000 tek seferlik lisans çıkartma harcı<br />
+- AED 1,000 / araç / yıl kayıt yenileme harcı<br />
+- 3 yıllık sözleşme süresi<br />
+- En az 225 sq ft ofis + filo otoparkı</p>
+<h3 id="gerekli-belgeler">Gerekli Belgeler</h3>
+<ol>
+<li>DET onaylı ticari ad rezervasyonu</li>
+<li>Pasaport, Emirates ID, Altın Vize kopyaları</li>
+<li>Noter onaylı MOA</li>
+<li>Detaylı fizibilite çalışması (pazar, finans, operasyon)</li>
+<li>Filo planı</li>
+<li>AED 5M banka mevduat tasdiknamesi</li>
+<li>Banka teminat mektubu</li>
+<li>Ejari (ofis kira tescili)</li>
+<li>RTA tarife taahhüdü (taksi tarifelerinden yüksek)</li>
+<li>Dijital entegrasyon taahhüdü (RTA S'hail API)</li>
+</ol>
+<h3 id="2024-2026-yeni-duzenlemeler">2024-2026 Yeni Düzenlemeler</h3>
+<ul>
+<li><strong>Takamul Permit</strong> (Mart 2025): Limuzin + car rental entegrasyonu, şoförlü 30 günlük lüks araç kiralama</li>
+<li><strong>App-bazlı dinamik fiyatlama</strong> (Kasım 2025): Booking ücreti AED 4-7.50, min app-fare AED 13</li>
+<li><strong>EV %15+ zorunluluk</strong> (2026): Yeni filolarda EV/hibrit kompozisyon taahhüdü</li>
+<li><strong>AR 97/2025 Tourist Transport Reforms</strong>: Daha sıkı şoför ve araç denetimi</li>
+</ul>
+<h3 id="sektor-buyuklugu-rta-subat-2026">Sektör Büyüklüğü (RTA, Şubat 2026)</h3>
+<ul>
+<li>E-hail limuzin filosu: ~15,000 araç</li>
+<li>2025 yolculuk sayısı: 41 milyon (2024'te 32.8M, %25 büyüme)</li>
+<li>Premium limuzin yolculukları: 23.6 milyon (2024'te 19.2M, %22 büyüme)</li>
+<li>2025'te eklenen yeni şirket: 35, eklenen yeni araç: ~2,500</li>
+</ul>
+<hr />
+<h2 id="2-uber-bolt-careem-ortaklk-gereksinimleri">2. Uber, Bolt, Careem Ortaklık Gereksinimleri</h2>
+<h3 id="genel-cerceve-bagmsz-surucu-yok">Genel Çerçeve — Bağımsız Sürücü Yok</h3>
+<p>Dubai'de hiçbir bireysel sürücü Uber/Careem/Bolt'a doğrudan kayıt olamaz. Tüm araçlar <strong>lisanslı bir limuzin şirketi adına RTA'da kayıtlı</strong> olmalı (Admin Resolution 516/2022). Sizin Mainland LLC'niz "Fleet Partner" olarak onaylanır.</p>
+<h3 id="uber-uae-fleet-partner-modeli">Uber UAE — Fleet Partner Modeli</h3>
+<p><strong>Araç Kuralları:</strong><br />
+- Üretim yılı: son 5 yıl (2021+ Mayıs 2026 itibariyle)<br />
+- 4 kapı sedan veya minivan<br />
+- RTA onaylı limuzin kaydı<br />
+- Kozmetik hasar yok, ticari marka yok</p>
+<p><strong>Segment Tier'ları (Dubai):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Hedef</th>
+<th>Tipik Araçlar</th>
+<th>Sürücü Puanı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UberX</strong></td>
+<td>Standart</td>
+<td>Toyota Camry, Lexus ES (giriş), Nissan Altima</td>
+<td>Standart</td>
+</tr>
+<tr>
+<td><strong>Uber Comfort</strong></td>
+<td>Daha ferah</td>
+<td>Camry, Altima, ES (daha yeni)</td>
+<td>4.85+</td>
+</tr>
+<tr>
+<td><strong>Uber Black</strong></td>
+<td>Premium siyah/siyah</td>
+<td>Mercedes E/S-Class, BMW 5/7, Lexus ES350, Tesla S</td>
+<td>4.85+</td>
+</tr>
+<tr>
+<td><strong>Uber Lux / VanXL</strong></td>
+<td>7+ kişilik SUV/van</td>
+<td>Cadillac Escalade, GMC Yukon, Mercedes V-Class</td>
+<td>4.85+</td>
+</tr>
+<tr>
+<td><strong>Uber Green</strong></td>
+<td>EV</td>
+<td>Tesla Model 3/Y/X</td>
+<td>Standart</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Komisyon:</strong> ~%25 servis ücreti</p>
+<h3 id="bolt-uae">Bolt UAE</h3>
+<p><strong>Araç Kuralları:</strong> Son 5 yıl, RTA onaylı limuzin, 4+ koltuk</p>
+<p><strong>Tier'lar:</strong> Bolt Standard, Bolt XL (6+ koltuk), Bolt Premium</p>
+<p><strong>Önemli:</strong> Bolt 2 Aralık 2024'te Dubai'ye DTC ile başladı; 41 günde 1 milyon trip. 2025 ortasında 200+ partner şirket, 18,000+ sürücü.</p>
+<p><strong>Komisyon:</strong> %15-25</p>
+<h3 id="careem-uber-istiraki">Careem (Uber iştiraki)</h3>
+<p><strong>Segment Tier'ları:</strong><br />
+- Careem GO (Camry, Altima, Yaris)<br />
+- Careem BUSINESS (E-Class, 5-Series, ES350)<br />
+- Careem MAX (Yukon, Escalade)<br />
+- Careem KIDS (çocuk koltuğu)<br />
+- Careem Eco-friendly (hibrit/EV)<br />
+- <strong>Hala</strong> (RTA taksi e-hailing) — sadece DTC'ye özel; limuzin şirketleri katılamaz</p>
+<p><strong>Komisyon:</strong> %15-25</p>
+<h3 id="kazanc-beklentileri-mays-2026">Kazanç Beklentileri (Mayıs 2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Aylık Brüt/Araç</th>
+<th>Net (komisyon sonrası)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UberX / Bolt Standard / Careem GO</td>
+<td>AED 18,000-24,000</td>
+<td>AED 13,500-18,000</td>
+</tr>
+<tr>
+<td>Uber Comfort</td>
+<td>AED 22,000-28,000</td>
+<td>AED 16,500-21,000</td>
+</tr>
+<tr>
+<td>Uber Black / Bolt Premium / Careem Business</td>
+<td>AED 28,000-40,000</td>
+<td>AED 21,000-30,000</td>
+</tr>
+<tr>
+<td>Uber Lux / Bolt XL / Careem Max</td>
+<td>AED 35,000-55,000</td>
+<td>AED 26,000-41,000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="talep-paterni">Talep Paterni</h3>
+<ul>
+<li>Pazar-Perşembe: 06:30-09:30 + 16:30-22:00 (iş trafiği)</li>
+<li>Cuma-Cumartesi: 18:00-02:00 (eğlence/restoran)</li>
+<li>Havalimanı: 7/24, özellikle 22:00-04:00</li>
+<li>Yüksek sezon: Ekim-Nisan</li>
+<li>Düşük sezon: Mayıs-Eylül (özellikle Temmuz-Ağustos)</li>
+</ul>
+<hr />
+<h2 id="3-premium-vs-standard-segment-analizi">3. Premium vs Standard Segment Analizi</h2>
+<table>
+<thead>
+<tr>
+<th>Kriter</th>
+<th>Standard</th>
+<th>Premium</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Araç maliyeti (yeni GCC, 2026)</td>
+<td>AED 95K-135K</td>
+<td>AED 280K-470K</td>
+</tr>
+<tr>
+<td>Aylık brüt gelir/araç</td>
+<td>AED 18K-24K</td>
+<td>AED 28K-45K</td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td>%65-75</td>
+<td>%45-60</td>
+</tr>
+<tr>
+<td>Aylık ticari sigorta</td>
+<td>AED 350-500</td>
+<td>AED 800-1,500</td>
+</tr>
+<tr>
+<td>Aylık bakım</td>
+<td>AED 600-900</td>
+<td>AED 1,500-2,800</td>
+</tr>
+<tr>
+<td>Yakıt</td>
+<td>AED 2,000-2,500</td>
+<td>AED 2,800-3,800</td>
+</tr>
+<tr>
+<td>Müşteri çeşitliliği</td>
+<td>Geniş, ana akım</td>
+<td>Sınırlı</td>
+</tr>
+<tr>
+<td>Doyma riski</td>
+<td>Yüksek (~5,000+ standard limuzin)</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>RTA min. filo (pratik)</td>
+<td>50-100 araç</td>
+<td>20-30 araç</td>
+</tr>
+<tr>
+<td>Brüt marj</td>
+<td>%20-28</td>
+<td>%30-42</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pazar-doygunlugu-mays-2026">Pazar Doygunluğu (Mayıs 2026)</h3>
+<ul>
+<li>Standard: 15,000 e-hail araçla yüksek rekabet, Uber komisyonu net marjı eritiyor</li>
+<li>Premium: Otel-kurumsal sözleşme tabanlı; arz düşük, fiyat esnek, satış döngüsü 6-18 ay</li>
+<li>Lüks SUV (Escalade/Yukon): Havalimanı VIP, yat-charter, etkinlik — arz açığı, AED 1,800-3,000/gün</li>
+</ul>
+<h3 id="yeni-giris-icin-optimal-karma">Yeni Giriş İçin Optimal Karma</h3>
+<p><strong>A. Standard-ağırlıklı (50+ araç gereksinimi varsa):</strong> 70% Standard / 25% Premium Sedan / 5% Lüks SUV<br />
+<strong>B. Premium-ağırlıklı (25-30 araç eşiği yeterliyse):</strong> 20% Standard / 60% Premium Sedan / 20% Lüks SUV</p>
+<hr />
+<h2 id="4-tavsiye-edilen-filo-buyuklugu-ve-kompozisyonu">4. Tavsiye Edilen Filo Büyüklüğü ve Kompozisyonu</h2>
+<h3 id="senaryo-a-premium-agrlkl-dusuk-filo-25-30-arac">Senaryo A — Premium-Ağırlıklı Düşük Filo (25-30 araç)</h3>
+<p>Pratik luxury kategorisi minimum eşiğine uyar. Daha düşük sermaye.</p>
+<ul>
+<li>5 × Toyota Camry / Lexus ES (Standard, app entry-level)</li>
+<li>15 × Mercedes E-Class / Lexus ES350 / BMW 5-Series (Premium)</li>
+<li>8 × Cadillac Escalade / GMC Yukon / Mercedes V-Class (Lüks SUV)</li>
+<li>2 × Tesla Model 3/Y (EV, Uber Green)</li>
+</ul>
+<p><strong>Toplam: 30 araç</strong></p>
+<h3 id="senaryo-b-standard-agrlkl-50-arac">Senaryo B — Standard-Ağırlıklı (50 araç)</h3>
+<p>RTA'nın e-hail/standard kategorisindeki yeni pratik eşiğine uyar.</p>
+<ul>
+<li>35 × Toyota Camry / Lexus ES (Standard)</li>
+<li>10 × Mercedes E-Class / Lexus ES350 (Premium)</li>
+<li>3 × Cadillac Escalade / GMC Yukon (Lüks SUV)</li>
+<li>2 × Tesla Model 3/Y (EV)</li>
+</ul>
+<p><strong>Toplam: 50 araç</strong></p>
+<h3 id="senaryo-c-tam-olcekli-giris-75-arac">Senaryo C — Tam Ölçekli Giriş (75 araç)</h3>
+<p>Pazar payı agresif hedef.</p>
+<ul>
+<li>55 × Standard</li>
+<li>15 × Premium</li>
+<li>5 × Lüks SUV</li>
+</ul>
+<h3 id="yl-1-3-buyume-yol-haritas">Yıl 1-3 Büyüme Yol Haritası</h3>
+<table>
+<thead>
+<tr>
+<th>Dönem</th>
+<th>Filo</th>
+<th>Hedef</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ay 0-3</td>
+<td>Senaryo seçimi (25-50 araç)</td>
+<td>RTA franchise + Uber/Bolt/Careem onboarding</td>
+</tr>
+<tr>
+<td>Ay 4-12</td>
+<td>Sabit filo</td>
+<td>%65+ utilization, başabaşa hazırlık</td>
+</tr>
+<tr>
+<td>Yıl 2</td>
+<td>+50% filo</td>
+<td>İlk otel + kurumsal sözleşmeler</td>
+</tr>
+<tr>
+<td>Yıl 3</td>
+<td>60-100+ araç</td>
+<td>Doğrudan B2C marka, Abu Dhabi opsiyonu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pazar-karslastrma">Pazar Karşılaştırma</h3>
+<ul>
+<li><strong>DTC Limousine</strong> (kamu, %47 taksi pazarı, ~500 premium limuzin)</li>
+<li><strong>Classic Luxury Transport</strong>: 300+ araç</li>
+<li><strong>Al Ghazal, Royal Smart, Emirates, Speedy</strong>: 100-400 araç</li>
+<li><strong>244+ lisanslı şirket</strong> (H1 2024 verisi); medyan ~30-60 araç</li>
+</ul>
+<hr />
+<h2 id="5-arac-yas-ve-ikinci-el-kurallar">5. Araç Yaşı ve İkinci El Kuralları</h2>
+<h3 id="rta-maks-arac-yas-mays-2026">RTA Maks. Araç Yaşı (Mayıs 2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Maks. Yaş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regular limousine</td>
+<td>5 yıl</td>
+</tr>
+<tr>
+<td>Luxury vehicle</td>
+<td>5 yıl</td>
+</tr>
+<tr>
+<td>7-Seater Family/VIP</td>
+<td>5 yıl</td>
+</tr>
+<tr>
+<td>Electric/Hybrid</td>
+<td>7 yıl (2 yıl bonus)</td>
+</tr>
+<tr>
+<td>Stretch / Long Wheelbase</td>
+<td>10 yıl</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ikinci-el-arac-kullanm">İkinci El Araç Kullanımı</h3>
+<p><strong>İzin var, ama:</strong><br />
+- Kayıt yılı = mevcut yıl veya bir önceki yıl olan araçlar ilk limuzin kaydı için kabul edilir<br />
+- <strong>Yani 1-2 yaşlı GCC ikinci el kayıt edilebilir</strong> ✓<br />
+- 3+ yaşındaki araçlar yeni limuzin kaydı için reddedilir<br />
+- Tasjeel + Muhaisnah PTA Inspection zorunlu<br />
+- Mulkiya devir, gümrük temiz olmalı<br />
+- Daha önce ticari sicilde olmamalı</p>
+<h3 id="amortisman">Amortisman</h3>
+<ul>
+<li>Camry/Lexus ES (standard): 3 yılda %35-45 değer kaybı</li>
+<li>Mercedes E-Class: 3 yılda %45-55 kayıp</li>
+<li>Escalade/Yukon (GCC): 3 yılda %35-45 kayıp</li>
+</ul>
+<p><strong>Önerilen karma:</strong> %60 yeni GCC + %40 1-2 yaşlı GCC sertifikalı ikinci el</p>
+<hr />
+<h2 id="6-gcc-spec-vs-non-gcc">6. GCC Spec vs Non-GCC</h2>
+<h3 id="rta-tutumu">RTA Tutumu</h3>
+<p>GCC spec resmi olarak dayatılmaz, ancak filoların ~%95'i GCC. Non-GCC için Muhaisnah PTA inspection 1-3 hafta uzayabilir (klima, soğutma, ECU kontrol).</p>
+<h3 id="karslastrma">Karşılaştırma</h3>
+<table>
+<thead>
+<tr>
+<th>Konu</th>
+<th>GCC</th>
+<th>Non-GCC (Amerikan/Avrupa import)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiyat farkı</td>
+<td>Referans</td>
+<td>-%10 ila -%30 ucuz</td>
+</tr>
+<tr>
+<td>Ticari sigorta primi</td>
+<td>Araç değerinin %2.0-3.5'i</td>
+<td>%2.5-4.5'i</td>
+</tr>
+<tr>
+<td>Bayi garantisi</td>
+<td>Tam (Al-Futtaim, Gargash, Al Tayer)</td>
+<td>Yok veya kısıtlı</td>
+</tr>
+<tr>
+<td>Parça bekleme</td>
+<td>24-72 saat</td>
+<td>7-21 gün</td>
+</tr>
+<tr>
+<td>Yaz performansı</td>
+<td>Optimum (50°C+ test)</td>
+<td>Klima/radyatör %30+ daha fazla arıza</td>
+</tr>
+<tr>
+<td>Müşteri rating etkisi</td>
+<td>Stabil</td>
+<td>Aircon failure → 4.85+ eşiği riski</td>
+</tr>
+<tr>
+<td>3 yıl sonra resale</td>
+<td>Referans</td>
+<td>-%12 ila -%18</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sonuç: Ticari filo için GCC spec zorunluluk.</strong> Tasarruf riski karşılamıyor.</p>
+<hr />
+<h2 id="7-limuzin-plakalar-turuncu-ve-aktarlabilirlik">7. Limuzin Plakaları (Turuncu) ve Aktarılabilirlik</h2>
+<h3 id="plaka-sistemi">Plaka Sistemi</h3>
+<ul>
+<li>Özel turuncu/mavi tonlamalı <strong>L prefix</strong> + franchise kodu</li>
+<li>Özel araç plakaları kullanılamaz</li>
+</ul>
+<h3 id="plaka-sozlesme-baglants">Plaka — Sözleşme Bağlantısı</h3>
+<ul>
+<li>Plaka <strong>sözleşmeye değil, sözleşmeden türetilen kategoriye</strong> bağlıdır</li>
+<li><strong>Luxury sözleşme kapsamındaki bir plaka, standart bir Toyota Camry'ye transfer edilemez</strong> ❌</li>
+<li>Kategori değişikliği için RTA başvurusu + AED 1,000+ ek harç + teknik tekrar inspection</li>
+<li>Aynı kategori içinde araçtan araca transfer mümkün ✓</li>
+</ul>
+<h3 id="kategori-degisikligi">Kategori Değişikliği</h3>
+<ul>
+<li>Yeni franchise sözleşmesi veya mevcut franchise'a yeni kategori eklenmesi</li>
+<li>Banka teminatı her kategoride ayrı olabilir</li>
+<li>Süreç: 2-4 hafta, AED 5,000-10,000 idari maliyet</li>
+</ul>
+<h3 id="kota-sistemi">Kota Sistemi</h3>
+<p>RTA toplam limuzin filosu için resmi kota açıklamaz, ancak yeni başvurular yıllık talep tahminine bağlı kabul/red sürecine tabi. 2024'te kategori bazında pratik kota uygulandı.</p>
+<hr />
+<h2 id="8-butce-dokumu-uc-senaryo">8. Bütçe Dökümü — Üç Senaryo</h2>
+<p><strong>Kur varsayımları (Mayıs 2026):</strong> 1 USD ≈ 3.67 AED, 1 AED ≈ 11 TRY</p>
+<h3 id="senaryo-a-premium-agrlkl-30-arac">Senaryo A — Premium-Ağırlıklı (30 araç)</h3>
+<table>
+<thead>
+<tr>
+<th>Kalem</th>
+<th>AED</th>
+<th>USD</th>
+<th>TRY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Şirket Kurulumu</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DET trade license</td>
+<td>12,500</td>
+<td>3,400</td>
+<td>137,500</td>
+</tr>
+<tr>
+<td>Trade name + MOA notarization</td>
+<td>5,000</td>
+<td>1,360</td>
+<td>55,000</td>
+</tr>
+<tr>
+<td>Ofis kira (Al Quoz, 250 sq ft, 1 yıl)</td>
+<td>45,000</td>
+<td>12,260</td>
+<td>495,000</td>
+</tr>
+<tr>
+<td>Ejari + 5% belediye</td>
+<td>2,500</td>
+<td>680</td>
+<td>27,500</td>
+</tr>
+<tr>
+<td>Establishment card + Chamber</td>
+<td>2,500</td>
+<td>680</td>
+<td>27,500</td>
+</tr>
+<tr>
+<td><strong>RTA Lisansı</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RTA başvuru + lisans ücreti</td>
+<td>20,000</td>
+<td>5,450</td>
+<td>220,000</td>
+</tr>
+<tr>
+<td>Banka teminatı (30 × AED 4,320)</td>
+<td>129,600</td>
+<td>35,300</td>
+<td>1,425,600</td>
+</tr>
+<tr>
+<td>İlk 12 ay işletme ücreti</td>
+<td>432,000</td>
+<td>117,700</td>
+<td>4,752,000</td>
+</tr>
+<tr>
+<td>Sermaye kanıtı (banka mevduatı)</td>
+<td>5,000,000</td>
+<td>1,362,400</td>
+<td>55,000,000</td>
+</tr>
+<tr>
+<td><strong>Filo (30 araç karma)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5 × Camry/ES @ AED 110K</td>
+<td>550,000</td>
+<td>149,900</td>
+<td>6,050,000</td>
+</tr>
+<tr>
+<td>15 × Premium sedan @ AED 280K</td>
+<td>4,200,000</td>
+<td>1,144,400</td>
+<td>46,200,000</td>
+</tr>
+<tr>
+<td>8 × Lüks SUV @ AED 380K</td>
+<td>3,040,000</td>
+<td>828,200</td>
+<td>33,440,000</td>
+</tr>
+<tr>
+<td>2 × Tesla Model Y @ AED 200K</td>
+<td>400,000</td>
+<td>109,000</td>
+<td>4,400,000</td>
+</tr>
+<tr>
+<td><strong>Filo Toplamı</strong></td>
+<td><strong>8,190,000</strong></td>
+<td><strong>2,231,500</strong></td>
+<td><strong>90,090,000</strong></td>
+</tr>
+<tr>
+<td><strong>Araç başına ek maliyetler</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tescil + Mulkiya (30 × AED 800)</td>
+<td>24,000</td>
+<td>6,500</td>
+<td>264,000</td>
+</tr>
+<tr>
+<td>Salik tag</td>
+<td>3,000</td>
+<td>820</td>
+<td>33,000</td>
+</tr>
+<tr>
+<td>Ticari sigorta yıllık (ort. AED 7,500/araç × 30)</td>
+<td>225,000</td>
+<td>61,300</td>
+<td>2,475,000</td>
+</tr>
+<tr>
+<td>Markalama + GPS + dashcam</td>
+<td>105,000</td>
+<td>28,600</td>
+<td>1,155,000</td>
+</tr>
+<tr>
+<td><strong>İnsan Kaynakları</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sürücü vize + permit (30 × AED 8,500)</td>
+<td>255,000</td>
+<td>69,500</td>
+<td>2,805,000</td>
+</tr>
+<tr>
+<td>6 ay sürücü maaşı (ort. AED 4,500 × 30)</td>
+<td>810,000</td>
+<td>220,700</td>
+<td>8,910,000</td>
+</tr>
+<tr>
+<td>Sürücü konaklaması (6 ay × 30 × AED 1,200)</td>
+<td>216,000</td>
+<td>58,850</td>
+<td>2,376,000</td>
+</tr>
+<tr>
+<td>Ofis personeli (4 kişi, 6 ay)</td>
+<td>180,000</td>
+<td>49,050</td>
+<td>1,980,000</td>
+</tr>
+<tr>
+<td><strong>Teknoloji</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dispatching software (1 yıl)</td>
+<td>60,000</td>
+<td>16,350</td>
+<td>660,000</td>
+</tr>
+<tr>
+<td>Web + booking platformu</td>
+<td>25,000</td>
+<td>6,800</td>
+<td>275,000</td>
+</tr>
+<tr>
+<td><strong>İşletme Sermayesi (6 ay)</strong></td>
+<td>800,000</td>
+<td>217,900</td>
+<td>8,800,000</td>
+</tr>
+<tr>
+<td><strong>TOPLAM (sermaye kanıtı hariç)</strong></td>
+<td><strong>~11,500,000</strong></td>
+<td><strong>~3,135,000</strong></td>
+<td><strong>~126.5M</strong></td>
+</tr>
+<tr>
+<td><strong>TOPLAM (sermaye kanıtı dahil)</strong></td>
+<td><strong>~16,500,000</strong></td>
+<td><strong>~4,495,000</strong></td>
+<td><strong>~181.5M</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="senaryo-b-standard-agrlkl-50-arac_1">Senaryo B — Standard-Ağırlıklı (50 araç)</h3>
+<table>
+<thead>
+<tr>
+<th>Kalem</th>
+<th>AED</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Şirket kurulumu</td>
+<td>~70,000</td>
+</tr>
+<tr>
+<td>RTA lisans + ücretler</td>
+<td>20,000</td>
+</tr>
+<tr>
+<td>Banka teminatı (50 × AED 4,320)</td>
+<td>216,000</td>
+</tr>
+<tr>
+<td>İlk 12 ay işletme ücreti (50 × 1,200 × 12)</td>
+<td>720,000</td>
+</tr>
+<tr>
+<td>Sermaye kanıtı</td>
+<td>5,000,000</td>
+</tr>
+<tr>
+<td><strong>Filo (50 araç)</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>35 × Camry/ES @ AED 110K</td>
+<td>3,850,000</td>
+</tr>
+<tr>
+<td>10 × Premium @ AED 280K</td>
+<td>2,800,000</td>
+</tr>
+<tr>
+<td>3 × Lüks SUV @ AED 380K</td>
+<td>1,140,000</td>
+</tr>
+<tr>
+<td>2 × Tesla @ AED 200K</td>
+<td>400,000</td>
+</tr>
+<tr>
+<td><strong>Filo Toplamı</strong></td>
+<td><strong>8,190,000</strong></td>
+</tr>
+<tr>
+<td>Tescil + Salik + sigorta + markalama</td>
+<td>~450,000</td>
+</tr>
+<tr>
+<td>İK (50 sürücü × 6 ay + 6 ofis)</td>
+<td>1,800,000</td>
+</tr>
+<tr>
+<td>Teknoloji</td>
+<td>100,000</td>
+</tr>
+<tr>
+<td>6 ay işletme sermayesi</td>
+<td>1,100,000</td>
+</tr>
+<tr>
+<td><strong>TOPLAM (kanıt hariç)</strong></td>
+<td><strong>~12,700,000</strong> (~3.46M USD / ~140M TRY)</td>
+</tr>
+<tr>
+<td><strong>TOPLAM (kanıt dahil)</strong></td>
+<td><strong>~17,700,000</strong> (~4.82M USD / ~195M TRY)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="senaryo-c-tam-olcekli-75-arac">Senaryo C — Tam Ölçekli (75 araç)</h3>
+<table>
+<thead>
+<tr>
+<th>Kalem</th>
+<th>AED</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filo alımı</td>
+<td>~13,200,000</td>
+</tr>
+<tr>
+<td>RTA + teminat + ücretler</td>
+<td>~1,400,000</td>
+</tr>
+<tr>
+<td>İK (75 sürücü)</td>
+<td>2,700,000</td>
+</tr>
+<tr>
+<td>Diğer ops</td>
+<td>~1,800,000</td>
+</tr>
+<tr>
+<td><strong>TOPLAM (kanıt hariç)</strong></td>
+<td><strong>~19,500,000</strong> (~5.31M USD / ~215M TRY)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tipik-arac-fiyatlar-yeni-gcc-mays-2026">Tipik Araç Fiyatları (Yeni GCC, Mayıs 2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Fiyat AED</th>
+<th>Trim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toyota Camry E (giriş)</td>
+<td>99,900-122,900</td>
+<td>2.5L</td>
+</tr>
+<tr>
+<td>Toyota Camry GLE / Limited Hybrid</td>
+<td>132,000-152,000</td>
+<td>Top</td>
+</tr>
+<tr>
+<td>Lexus ES 250/350 Prestige</td>
+<td>215,000-240,000</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lexus ES 350 Premier</td>
+<td>216,000-290,000</td>
+<td>Full opt</td>
+</tr>
+<tr>
+<td>Mercedes E 200</td>
+<td>299,999</td>
+<td>RWD</td>
+</tr>
+<tr>
+<td>Mercedes E 300</td>
+<td>320,000-399,000</td>
+<td>4Matic + AMG</td>
+</tr>
+<tr>
+<td>Mercedes S 500/580</td>
+<td>700,000-1,100,000</td>
+<td>LWB</td>
+</tr>
+<tr>
+<td>BMW 5 Series</td>
+<td>280,000-360,000</td>
+<td>530i</td>
+</tr>
+<tr>
+<td>Cadillac Escalade Sport</td>
+<td>415,900-467,000</td>
+<td>6.2L AWD</td>
+</tr>
+<tr>
+<td>Cadillac Escalade Platinum</td>
+<td>521,000-735,000</td>
+<td>V8 Top</td>
+</tr>
+<tr>
+<td>GMC Yukon AT4/Denali</td>
+<td>252,100-380,000</td>
+<td>5.3/6.2 V8</td>
+</tr>
+<tr>
+<td>GMC Yukon Elevation (base)</td>
+<td>239,700</td>
+<td>RWD</td>
+</tr>
+<tr>
+<td>Mercedes V-Class 300</td>
+<td>373,000</td>
+<td>Long</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-2-yasl-ikinci-el-mays-2026">1-2 Yaşlı İkinci El (Mayıs 2026)</h3>
+<ul>
+<li>Camry 2024 (GCC, 30k km): AED 75K-85K</li>
+<li>Lexus ES 2023-24: AED 150K-185K</li>
+<li>Mercedes E-Class 2023-24: AED 220K-290K</li>
+<li>Escalade 2023: AED 280K-360K</li>
+</ul>
+<hr />
+<h2 id="9-gelir-projeksiyonu-ve-basabas">9. Gelir Projeksiyonu ve Başabaş</h2>
+<h3 id="arac-basna-aylk-net-gelir">Araç Başına Aylık Net Gelir</h3>
+<ul>
+<li>Standard: AED 16,400 (yüksek sezon 19,000 / düşük sezon 14,000)</li>
+<li>Premium sedan: AED 28,000</li>
+<li>Lüks SUV: AED 38,000</li>
+</ul>
+<h3 id="operasyonel-gider-aracay">Operasyonel Gider (araç/ay)</h3>
+<table>
+<thead>
+<tr>
+<th>Kalem</th>
+<th>Standard</th>
+<th>Premium</th>
+<th>SUV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Şoför maaşı brüt</td>
+<td>4,200</td>
+<td>5,500</td>
+<td>6,500</td>
+</tr>
+<tr>
+<td>Konaklama allowance</td>
+<td>1,300</td>
+<td>1,500</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td>Yakıt</td>
+<td>2,200</td>
+<td>2,800</td>
+<td>3,800</td>
+</tr>
+<tr>
+<td>Salik (operatör payı)</td>
+<td>100</td>
+<td>200</td>
+<td>200</td>
+</tr>
+<tr>
+<td>RTA aylık fee</td>
+<td>1,200</td>
+<td>1,200</td>
+<td>1,200</td>
+</tr>
+<tr>
+<td>Sigorta</td>
+<td>360</td>
+<td>900</td>
+<td>1,200</td>
+</tr>
+<tr>
+<td>Bakım</td>
+<td>700</td>
+<td>1,800</td>
+<td>2,200</td>
+</tr>
+<tr>
+<td>Amortisman (5 yıl doğrusal)</td>
+<td>1,800</td>
+<td>4,700</td>
+<td>6,000</td>
+</tr>
+<tr>
+<td>Yedek (down-time, kaza)</td>
+<td>300</td>
+<td>500</td>
+<td>700</td>
+</tr>
+<tr>
+<td><strong>Toplam OPEX/araç/ay</strong></td>
+<td><strong>12,160</strong></td>
+<td><strong>19,100</strong></td>
+<td><strong>23,300</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="30-araclk-senaryo-a-aylk-net-kar">30 Araçlık Senaryo A — Aylık Net Kâr</h3>
+<ul>
+<li>Toplam gelir: AED 30 araç × ortalama mix → ~AED 720,000/ay</li>
+<li>Toplam OPEX: ~AED 520,000/ay</li>
+<li>Genel idari: AED 80,000/ay</li>
+<li><strong>Net operasyonel kâr: ~AED 120,000/ay (~%17 marj)</strong></li>
+</ul>
+<h3 id="50-araclk-senaryo-b-aylk-net-kar">50 Araçlık Senaryo B — Aylık Net Kâr</h3>
+<ul>
+<li>Toplam gelir: ~AED 960,000/ay</li>
+<li>Toplam OPEX: ~AED 680,000/ay</li>
+<li>Genel idari: AED 90,000/ay</li>
+<li><strong>Net operasyonel kâr: ~AED 190,000/ay</strong></li>
+</ul>
+<h3 id="sezonsallk">Sezonsallık</h3>
+<ul>
+<li>Yüksek sezon (Ekim-Nisan, 7 ay): +%20-30</li>
+<li>Düşük sezon (Mayıs-Eylül, 5 ay): -%15-25</li>
+<li>Ramazan: gündüz -%30, akşam +%50</li>
+<li>DSF (Aralık-Ocak): +%15</li>
+<li>2025 ziyaretçi: 19.59M, 2026 hedefi: 21M+</li>
+</ul>
+<h3 id="3-yllk-pl-projeksiyonu">3 Yıllık P&amp;L Projeksiyonu</h3>
+<h4 id="senaryo-a-30-45-60-arac">Senaryo A (30 → 45 → 60 araç)</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Yıl 1 (30)</th>
+<th>Yıl 2 (45)</th>
+<th>Yıl 3 (60)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yıllık brüt gelir</td>
+<td>AED 8.6M</td>
+<td>AED 13.5M</td>
+<td>AED 18.5M</td>
+</tr>
+<tr>
+<td>OPEX</td>
+<td>AED 6.5M</td>
+<td>AED 10.0M</td>
+<td>AED 13.5M</td>
+</tr>
+<tr>
+<td>Genel + Pazarlama</td>
+<td>AED 1.0M</td>
+<td>AED 1.4M</td>
+<td>AED 1.9M</td>
+</tr>
+<tr>
+<td><strong>EBITDA</strong></td>
+<td><strong>AED 1.1M (%13)</strong></td>
+<td><strong>AED 2.1M (%16)</strong></td>
+<td><strong>AED 3.1M (%17)</strong></td>
+</tr>
+<tr>
+<td>Amortisman + RTA + Faiz</td>
+<td>AED 1.3M</td>
+<td>AED 1.7M</td>
+<td>AED 2.2M</td>
+</tr>
+<tr>
+<td><strong>Net Kâr/Zarar</strong></td>
+<td>-AED 0.2M</td>
+<td>AED 0.4M</td>
+<td>AED 0.9M</td>
+</tr>
+</tbody>
+</table>
+<h4 id="senaryo-b-50-65-80-arac">Senaryo B (50 → 65 → 80 araç)</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Yıl 1 (50)</th>
+<th>Yıl 2 (65)</th>
+<th>Yıl 3 (80)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yıllık brüt gelir</td>
+<td>AED 11.5M</td>
+<td>AED 15.5M</td>
+<td>AED 20.0M</td>
+</tr>
+<tr>
+<td>OPEX</td>
+<td>AED 8.5M</td>
+<td>AED 11.4M</td>
+<td>AED 14.5M</td>
+</tr>
+<tr>
+<td>Genel + Pazarlama</td>
+<td>AED 1.1M</td>
+<td>AED 1.5M</td>
+<td>AED 2.0M</td>
+</tr>
+<tr>
+<td><strong>EBITDA</strong></td>
+<td><strong>AED 1.9M (%17)</strong></td>
+<td><strong>AED 2.6M (%17)</strong></td>
+<td><strong>AED 3.5M (%18)</strong></td>
+</tr>
+<tr>
+<td>Amortisman + RTA + Faiz</td>
+<td>AED 1.6M</td>
+<td>AED 2.0M</td>
+<td>AED 2.4M</td>
+</tr>
+<tr>
+<td><strong>Net Kâr</strong></td>
+<td>AED 0.3M</td>
+<td>AED 0.6M</td>
+<td>AED 1.1M</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Başabaş (cumulative cash positive): Ay 18-24 arası</strong>, kurumsal sözleşme hızına bağlı.</p>
+<hr />
+<h2 id="10-altn-vize-ve-mainland-llc-avantajlar">10. Altın Vize ve Mainland LLC Avantajları</h2>
+<h3 id="100-yabanc-mulkiyet">100% Yabancı Mülkiyet ✓</h3>
+<p>Federal Decree-Law 26/2020 ile transport sektörü Mainland'da 100% yabancı sahipliğe açık. <strong>Yerel partner veya local service agent gerekmez.</strong></p>
+<h3 id="altn-vize-avantajlar">Altın Vize Avantajları</h3>
+<ul>
+<li>10 yıllık ikamet, sponsorluk olmadan</li>
+<li>Aile vizesi (eş, çocuk, ebeveyn) sponsorluk</li>
+<li>PRO maliyetlerinde tasarruf</li>
+<li>Bankacılık KYC süreci hızlanır (10-20 iş günü vs 30-60)</li>
+<li>6+ ay UAE dışı kalma izni</li>
+<li>Sınırsız sürücü vizesi sponsoru olabilirsiniz (MOHRE quota)</li>
+</ul>
+<h3 id="bankaclk">Bankacılık</h3>
+<ul>
+<li>Emirates NBD, Mashreq, ADCB, RAKBank — kurumsal hesap 3-4 hafta</li>
+<li>Multi-currency (AED/USD/EUR) — Uber/Bolt ödemeleri için</li>
+<li>Minimum bakiye: AED 25K-50K</li>
+<li>Mashreq NEOBiz veya Emirates NBD Business Banking yaygın</li>
+</ul>
+<h3 id="vergi">Vergi</h3>
+<ul>
+<li>Kurumsal vergi: AED 375K üzerinde <strong>%9</strong> (3. yıldan itibaren beklenir)</li>
+<li>VAT: <strong>%5</strong> (zorunlu kayıt, ciro AED 375K üzerinde)</li>
+<li>Free Zone transport için uygun değil (mainland zorunlu)</li>
+</ul>
+<hr />
+<h2 id="11-riskler-ve-stratejik-tavsiyeler">11. Riskler ve Stratejik Tavsiyeler</h2>
+<h3 id="operasyonel-riskler">Operasyonel Riskler</h3>
+<ol>
+<li><strong>Şoför sirkülasyonu (%30-50/yıl)</strong> — Pakistan, Hindistan, Filipinler, Mısır kaynaklı. Maaş üstü prim + barınma + sigorta + yıllık bonus gerekli. Şoför maliyeti OPEX'in %35-40'ı.</li>
+<li><strong>Kaza oranı</strong> — ticari taksi/limuzin yıllık %12-18; telematics + dashcam zorunlu.</li>
+<li><strong>Yakıt volatilitesi</strong> — Mart 2026 Special 95 AED 2.48/L → Mayıs 2026 AED 3.55/L. Aylık marj swing %5-10.</li>
+<li><strong>Platform komisyon artışları</strong> — Uber bazı şehirlerde %25→%28 yapmış; izlenmeli.</li>
+<li><strong>Müşteri rating</strong> — Uber Black 4.85+ altına düşülürse Black erişimi kaybedilir.</li>
+</ol>
+<h3 id="regulasyon-riskleri">Regülasyon Riskleri</h3>
+<ul>
+<li>Minimum filo eşiği 50→100 araca çıkma sinyalleri (özellikle e-hail)</li>
+<li>EV yüzdesi 2027'de %30, 2030'da %50 beklentisi</li>
+<li>Salik tarife artışları + yeni gate'ler</li>
+<li>Yeni başvurulara moratoryum riski (244+ şirket nedeniyle)</li>
+</ul>
+<h3 id="rekabet-manzaras">Rekabet Manzarası</h3>
+<p><strong>Büyük oyuncular:</strong><br />
+- DTC Limousine (kamu, %47 taksi, ~500 premium)<br />
+- Classic Luxury Transport (300+ araç)<br />
+- Al Ghazal, Royal Smart, Emirates, Blacklane DXB</p>
+<p><strong>Fragmantasyon yüksek</strong> — top 10 şirket pazarın %50'sini elinde tutmuyor.</p>
+<h3 id="stratejik-tavsiyeler">Stratejik Tavsiyeler</h3>
+<ol>
+<li><strong>Karma giriş</strong> — saf premium düşük utilization, saf standard düşük marj</li>
+<li><strong>Niş odak</strong>: Türk müşteri segmenti, otel zinciri (Jumeirah, Emaar, Address), etkinlik partneri (Dubai Tennis, World Cup, COP)</li>
+<li><strong>Markalama</strong> — kurumsal kazanım için profesyonel web, B2B portal, AR-EN-TR destek</li>
+<li><strong>Multi-app</strong> — Uber + Bolt + Careem aynı anda</li>
+<li><strong>Sürücü yatırımı</strong> — 5-yıldız eğitim, dil, üniforma kalitesi</li>
+<li><strong>Telematics</strong> — araç başına ayda AED 300-500 tasarruf</li>
+<li><strong>EV pilot</strong> — 2-3 Tesla veya BYD ile Uber Green'e gir</li>
+</ol>
+<hr />
+<h2 id="12-hafta-hafta-kurulum-yol-haritas">12. Hafta-Hafta Kurulum Yol Haritası</h2>
+<h3 id="hafta-0-4-hazrlk">Hafta 0-4: Hazırlık</h3>
+<ul>
+<li>Hafta 1: Pazar analizi, finans modeli, fizibilite</li>
+<li>Hafta 2: Business setup danışmanı (Shuraa/Creative Zone/Avyanco)</li>
+<li>Hafta 3: AED 5M sermaye kanıtı + Mainland banka rezervasyonu</li>
+<li>Hafta 4: Trade name + MOA taslağı</li>
+</ul>
+<h3 id="hafta-5-8-det-lisans">Hafta 5-8: DET Lisansı</h3>
+<ul>
+<li>Hafta 5: Trade name + ön onay</li>
+<li>Hafta 6: MOA notarizasyonu (Dubai Notary Public)</li>
+<li>Hafta 7: Ofis kira (Al Quoz/Jebel Ali/Deira) + Ejari</li>
+<li>Hafta 8: DET license + Establishment Card + Chamber</li>
+</ul>
+<h3 id="hafta-9-14-rta-franchise">Hafta 9-14: RTA Franchise</h3>
+<ul>
+<li>Hafta 9: RTA PTA başvurusu + fizibilite + filo planı</li>
+<li>Hafta 10-12: RTA inceleme, soru-yanıt, banka teminat</li>
+<li>Hafta 13: RTA initial approval + sözleşme imzası</li>
+<li>Hafta 14: Banka guarantee + post-dated cheques → ePermit</li>
+</ul>
+<h3 id="hafta-15-22-filo-personel">Hafta 15-22: Filo + Personel</h3>
+<ul>
+<li>Hafta 15-16: Araç tedarik (yeni 4-8 hafta; ikinci el 1 hafta)</li>
+<li>Hafta 17: Muhaisnah PTA Inspection (ilk parti)</li>
+<li>Hafta 18: Ticari sigorta + Mulkiya</li>
+<li>Hafta 19: Şoför işe alımları</li>
+<li>Hafta 20: Vize + medical + Emirates ID</li>
+<li>Hafta 21: RTA Chauffeur Permit eğitimi</li>
+<li>Hafta 22: Üniforma, dashcam, GPS, dispatching</li>
+</ul>
+<h3 id="hafta-23-28-platform-operasyon">Hafta 23-28: Platform + Operasyon</h3>
+<ul>
+<li>Hafta 23: Uber Fleet Account + ilk 5 araç</li>
+<li>Hafta 24: Careem Captain ID + Bolt Fleet</li>
+<li>Hafta 25: Test sürüşleri, dispatching kalibrasyon</li>
+<li>Hafta 26: <strong>İlk gelir trip'i</strong> ✓</li>
+<li>Hafta 27-28: Tam filo + dashboardlar</li>
+</ul>
+<h3 id="hafta-28-buyume">Hafta 28+: Büyüme</h3>
+<ul>
+<li>Ay 7-9: Otel + kurumsal sözleşme satış</li>
+<li>Ay 10-12: Filo genişlemesi</li>
+</ul>
+<hr />
+<h2 id="sonuc-ve-karar-onerisi">Sonuç ve Karar Önerisi</h2>
+<p>Mayıs 2026 itibariyle Dubai limuzin pazarı <strong>yüksek büyüme + yüksek rekabet + yüksek sermaye eşiği</strong> üçlüsünü barındırıyor. Türk Altın Vize sahibi olarak Mainland LLC + %100 sahiplik yapısı tam açık. Ancak RTA'nın 2024-2025'te fiili filo eşiğini yükseltmesi (standard kategoride 50-100 araç) gerçekçi bütçeyi AED 12-16M aralığına çıkardı.</p>
+<p><strong>Yaklaşım önerisi:</strong><br />
+- <strong>A. Düşük sermaye/risk:</strong> 25-30 araçlık Luxury kategorili giriş + Takamul Permit (~AED 11.5M, kanıt hariç)<br />
+- <strong>B. Standart agresif:</strong> 50 araçlık standard-ağırlıklı giriş (~AED 12.7M, kanıt hariç)</p>
+<p><strong>Eşik göstergeler (3-6 ay sonra revize):</strong><br />
+- Ortalama araç utilization 6. ayda &lt;%55 → büyümeyi dondur, marka iletişimine yatır<br />
+- Uber Black rating &lt;4.85 → sürücü eğitimi yenile<br />
+- 9. ayda EBITDA negatif → premium segmenti küçült, standarda kaydır<br />
+- RTA yeni regülasyon (EV %25+, kota) → 6 aylık adaptasyon planı</p>
+<hr />
+<h2 id="snrlamalar-caveats">Sınırlamalar (Caveats)</h2>
+<ol>
+<li><strong>Minimum filo eşiği</strong> — Bylaw 130/2017 hâlâ 20 araç yazıyor, ancak RTA PTA yeni başvurularda kategori-bazlı 50-100 araç istiyor. <strong>Kesin sayı Muhaisnah PTA ile yüz yüze görüşme gerekir.</strong></li>
+<li><strong>Sigorta fiyatları</strong> — açık tarife yok; broker (Gargash, Sukoon, ADNIC, GIG Gulf) kotalarından tahmin, %15-25 sapma payı.</li>
+<li><strong>Filo büyüklüğü verileri</strong> — DTC ve Classic Group resmi rakam yayınlar; diğer şirketler sektör söyleminden tahmin.</li>
+<li><strong>Platform komisyon oranları</strong> — kampanyalara göre değişir; resmi açıklamalar bireysel sürücü düzeyinde.</li>
+<li><strong>2025-2026 düzenleme dinamiği</strong> — RTA EV, dynamic pricing, minimum filo aktif evrildi; RTA service ID 194 + Takamul son haline bakılmalı.</li>
+<li><strong>Uber Black/Lux Dubai modelleri</strong> — Uber UAE whitelist'i farklı; uber.com/global/en/eligible-vehicles?city=dubai üzerinden satın alma öncesi doğrulayın.</li>
+<li><strong>Yakıt fiyatı</strong> — UAE Fuel Price Committee aylık güncelliyor; Mart 2026 AED 2.48 → Mayıs 2026 AED 3.55 sıçraması yaşandı; finansal model aylık revize edilmeli.</li>
+</ol>
+<hr />
+<p><em>Bu rapor Mayıs 2026 tarihindeki RTA, DET, Uber/Bolt/Careem, Gulf News, Khaleej Times, Arabian Business ve sektör kaynaklarına dayanır. Resmi başvuru öncesinde lisanslı bir UAE iş kurulum danışmanı + Muhaisnah PTA ile teyit edilmelidir.</em></p>
+  </article>
+</main>
+
+<footer>
+  <div class="container">
+    <h2>Hazır <em>başlamaya?</em></h2>
+    <div class="footer-actions">
+      <a href="index.html" class="footer-btn">← Etkileşimli Görünüm</a>
+      <button class="footer-btn outline" onclick="window.print()">Yazdır / PDF</button>
+      <button class="footer-btn outline" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ Başa Dön</button>
+    </div>
+    <div class="meta">
+      Mayıs 2026 · RTA · DET · Uber · Bolt · Careem
+    </div>
+  </div>
+</footer>
+
+<script>
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (scrollTop / docHeight) * 100;
+  progress.style.width = pct + '%';
+});
+</script>
+
+</body>
+</html>
